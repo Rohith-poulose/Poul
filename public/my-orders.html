@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - POUL Marine Mechanics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine</a>
+            <div class="flex gap-4 items-center">
+                <a href="products.html" class="hover:text-blue-300">Products</a>
+                <a href="cart.html" class="hover:text-blue-300" id="cartLink">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+                <a href="my-orders.html" class="hover:text-blue-300" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="admin.html" class="hover:text-blue-300" id="adminLink" style="display:none;">Admin</a>
+                <a href="login.html" class="hover:text-blue-300" id="loginLink">Login</a>
+                <span id="userEmail" style="display:none;"></span>
+                <button id="logoutBtn" class="hover:text-blue-300" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- My Orders Page -->
+    <section class="container mx-auto py-8">
+        <h1 class="text-4xl font-bold mb-8">My Orders</h1>
+        
+        <div id="ordersList" class="space-y-6">
+            <!-- Orders will be loaded here -->
+        </div>
+
+        <div id="emptyOrders" class="text-center py-12" style="display:none;">
+            <p class="text-gray-500 text-xl mb-4">You have no orders yet</p>
+            <a href="products.html" class="text-blue-900 font-semibold hover:underline">Start Shopping →</a>
+        </div>
+
+        <div id="loadingOrders" class="text-center py-12">
+            <p class="text-gray-500">Loading orders...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 POUL Marine Mechanics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/orders.js"></script>
+</body>
+</html>
+

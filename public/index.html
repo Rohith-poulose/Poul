@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POUL Marine Mechanics - Marine Spare Parts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: #0a0e27;
+        }
+    </style>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <!-- Background Carousel -->
+    <div class="bg-carousel">
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine</a>
+            <div class="flex gap-4 items-center">
+                <a href="products.html" class="hover:text-blue-300">Products</a>
+                <a href="cart.html" class="hover:text-blue-300" id="cartLink">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+                <a href="my-orders.html" class="hover:text-blue-300" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="admin.html" class="hover:text-blue-300" id="adminLink" style="display:none;">Admin</a>
+                <a href="login.html" class="hover:text-blue-300" id="loginLink">Login</a>
+                <span id="userEmail" style="display:none;"></span>
+                <button id="logoutBtn" class="hover:text-blue-300" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-24 text-center relative">
+        <div class="container mx-auto relative z-10">
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 animate-pulse" style="text-shadow: 0 4px 20px rgba(0,0,0,0.3);">POUL Marine Mechanics</h1>
+            <p class="text-2xl md:text-3xl mb-10 opacity-95 font-light">Premium Marine Spare Parts & Equipment</p>
+            <a href="products.html" class="inline-block bg-white text-blue-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transform hover:scale-105 transition-all duration-300 shadow-2xl" style="box-shadow: 0 10px 30px rgba(255,255,255,0.3);">Shop Now →</a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-section container mx-auto">
+        <div class="text-center mb-16 relative z-10">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">Featured Products</h2>
+            <p class="text-white text-xl opacity-90">Discover our premium collection of marine spare parts</p>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+            <!-- Products will be loaded here -->
+        </div>
+        <div class="text-center mt-16 relative z-10">
+            <a href="products.html" class="inline-block glass px-10 py-4 rounded-2xl text-white font-bold text-lg hover:scale-110 transition-all duration-300 shadow-2xl">
+                View All Products →
+            </a>
+        </div>
+    </section>
+    
+    <!-- All Products Section -->
+    <section class="container mx-auto py-16 relative z-10">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Browse All Products</h2>
+            <p class="text-gray-300 text-lg">Complete catalog of marine equipment</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10">
+        <div class="container mx-auto text-center py-12">
+            <h3 class="text-3xl font-bold mb-4 gradient-text">POUL Marine Mechanics</h3>
+            <p class="text-white opacity-90 mb-4 text-lg">Your trusted partner for premium marine spare parts</p>
+            <p class="text-white opacity-70">&copy; 2025 POUL Marine Mechanics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module">
+        import { loadFeaturedProducts } from '../js/products.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeaturedProducts();
+        });
+    </script>
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/products.js"></script>
+    <script type="module" src="../js/cart.js"></script>
+</body>
+</html>
+

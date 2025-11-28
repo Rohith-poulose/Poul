@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - POUL Marine Mechanics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: #0a0e27;
+        }
+    </style>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <!-- Background Carousel -->
+    <div class="bg-carousel">
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine</a>
+            <div class="flex gap-4 items-center">
+                <a href="products.html" class="hover:text-blue-300">Products</a>
+                <a href="cart.html" class="hover:text-blue-300" id="cartLink">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+                <a href="my-orders.html" class="hover:text-blue-300" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="admin.html" class="hover:text-blue-300" id="adminLink" style="display:none;">Admin</a>
+                <a href="login.html" class="hover:text-blue-300" id="loginLink">Login</a>
+                <span id="userEmail" style="display:none;"></span>
+                <button id="logoutBtn" class="hover:text-blue-300" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <section class="container mx-auto py-12 relative z-10">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 gradient-text">Checkout</h1>
+            <p class="text-white text-xl opacity-90">Complete your purchase</p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Checkout Form -->
+            <div class="lg:col-span-2">
+                <form id="checkoutForm" class="space-y-6">
+                    <!-- Address Section -->
+                    <div class="card-modern">
+                        <h2 class="text-2xl font-bold mb-6 gradient-text">Shipping Address</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block mb-2 font-semibold">Full Name *</label>
+                                <input type="text" id="fullName" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Phone Number *</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block mb-2 font-semibold">Address Line 1 *</label>
+                                <input type="text" id="addressLine1" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block mb-2 font-semibold">Address Line 2</label>
+                                <input type="text" id="addressLine2" class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">City *</label>
+                                <input type="text" id="city" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">State *</label>
+                                <input type="text" id="state" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Pincode *</label>
+                                <input type="text" id="pincode" required class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Country *</label>
+                                <input type="text" id="country" required value="India" class="w-full px-4 py-2 border rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon & Referral Section -->
+                    <div class="card-modern mt-6">
+                        <h2 class="text-2xl font-bold mb-6 gradient-text">Discounts</h2>
+                        <div class="space-y-4">
+                            <div id="walletSection"></div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Coupon Code</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="couponCode" placeholder="Enter coupon code" class="flex-1 px-4 py-2 border rounded-lg">
+                                    <button type="button" id="applyCouponBtn" class="bg-blue-900 text-white px-6 py-2 rounded-lg hover:bg-blue-800">Apply</button>
+                                </div>
+                                <p id="couponMessage" class="mt-2 text-sm"></p>
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Referral Code (if applicable)</label>
+                                <input type="text" id="referralCode" placeholder="Enter referral code" class="w-full px-4 py-2 border rounded-lg" disabled>
+                                <p class="mt-2 text-sm text-gray-500">Referral code can only be applied during signup</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="checkout-summary">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">Order Summary</h2>
+                    <div id="orderItems" class="mb-4">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Coupon Discount:</span>
+                            <span id="couponDiscount">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Referral Discount:</span>
+                            <span id="referralDiscount">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Wallet Points:</span>
+                            <span id="walletDiscount">-₹0.00</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="flex justify-between text-xl font-bold">
+                            <span>Total:</span>
+                            <span id="total">₹0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method Selection -->
+                    <div class="mb-4">
+                        <label class="block mb-2 font-semibold">Payment Method *</label>
+                        <select id="paymentMethod" class="w-full px-4 py-2 border rounded-lg">
+                            <option value="razorpay">Razorpay (Card/UPI/Netbanking)</option>
+                            <option value="upi">UPI Payment</option>
+                        </select>
+                    </div>
+                    
+                    <!-- UPI Payment Section -->
+                    <div id="upiSection" class="mb-4 p-4 bg-blue-50 rounded-lg" style="display:none;">
+                        <label class="block mb-2 font-semibold">UPI ID</label>
+                        <input type="text" id="upiId" placeholder="yourname@upi" class="w-full px-4 py-2 border rounded-lg mb-2">
+                        <p class="text-sm text-gray-600">Enter your UPI ID (e.g., yourname@paytm, yourname@phonepe)</p>
+                        <p class="text-sm text-gray-600 mt-2">After placing order, you'll receive payment instructions via email/SMS</p>
+                    </div>
+                    
+                    <button id="placeOrderBtn" class="w-full btn-primary py-4 rounded-xl font-bold text-lg" disabled>Place Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 POUL Marine Mechanics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/cart.js"></script>
+    <script type="module" src="../js/checkout.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - POUL Marine Mechanics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D85LRB8KQZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine Admin</a>
+            <div class="flex gap-4 items-center">
+                <a href="index.html" class="hover:text-blue-300">Back to Store</a>
+                <span id="adminEmail"></span>
+                <button id="adminLogoutBtn" class="hover:text-blue-300">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <div class="container mx-auto py-8">
+        <!-- Tabs -->
+        <div class="border-b mb-6">
+            <div class="flex gap-4">
+                <button class="tab-btn active px-4 py-2 font-semibold border-b-2 border-blue-900"
+                    data-tab="overview">Overview</button>
+                <button class="tab-btn px-4 py-2 font-semibold" data-tab="products">Products</button>
+                <button class="tab-btn px-4 py-2 font-semibold" data-tab="orders">Orders</button>
+                <button class="tab-btn px-4 py-2 font-semibold" data-tab="coupons">Coupons</button>
+                <button class="tab-btn px-4 py-2 font-semibold" data-tab="referral">Referral</button>
+            </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overviewTab" class="tab-content">
+            <h2 class="text-3xl font-bold mb-6">Dashboard Overview</h2>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-gray-500 mb-2">Total Sales</h3>
+                    <p class="text-3xl font-bold" id="totalSales">₹0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-gray-500 mb-2">Today's Sales</h3>
+                    <p class="text-3xl font-bold" id="todaySales">₹0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-gray-500 mb-2">Total Users</h3>
+                    <p class="text-3xl font-bold" id="totalUsers">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-gray-500 mb-2">Total Orders</h3>
+                    <p class="text-3xl font-bold" id="totalOrders">0</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Weekly Sales</h3>
+                    <canvas id="weeklySalesChart"></canvas>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Best Selling Products</h3>
+                    <div id="bestSellingProducts"></div>
+                </div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-bold mb-4">Low Stock Alerts</h3>
+                <div id="lowStockAlerts"></div>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="productsTab" class="tab-content" style="display:none;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Products</h2>
+                <button id="addProductBtn" class="bg-blue-900 text-white px-6 py-2 rounded-lg hover:bg-blue-800">Add
+                    Product</button>
+            </div>
+            <div id="productsList" class="bg-white rounded-lg shadow overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left">Name</th>
+                            <th class="px-4 py-3 text-left">SKU</th>
+                            <th class="px-4 py-3 text-left">Price</th>
+                            <th class="px-4 py-3 text-left">Stock</th>
+                            <th class="px-4 py-3 text-left">Category</th>
+                            <th class="px-4 py-3 text-left">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="ordersTab" class="tab-content" style="display:none;">
+            <h2 class="text-3xl font-bold mb-6">Orders</h2>
+            <div class="mb-4">
+                <select id="orderStatusFilter" class="px-4 py-2 border rounded-lg">
+                    <option value="">All Orders</option>
+                    <option value="Received">Received</option>
+                    <option value="Packed">Packed</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div id="ordersList" class="space-y-4">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Coupons Tab -->
+        <div id="couponsTab" class="tab-content" style="display:none;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Coupons</h2>
+                <button id="addCouponBtn" class="bg-blue-900 text-white px-6 py-2 rounded-lg hover:bg-blue-800">Create
+                    Coupon</button>
+            </div>
+            <div id="couponsList" class="bg-white rounded-lg shadow overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left">Code</th>
+                            <th class="px-4 py-3 text-left">Type</th>
+                            <th class="px-4 py-3 text-left">Value</th>
+                            <th class="px-4 py-3 text-left">Usage</th>
+                            <th class="px-4 py-3 text-left">Status</th>
+                            <th class="px-4 py-3 text-left">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="couponsTableBody">
+                        <!-- Coupons will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Referral Tab -->
+        <div id="referralTab" class="tab-content" style="display:none;">
+            <h2 class="text-3xl font-bold mb-6">Referral System</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Referral Statistics</h3>
+                    <div id="referralStats"></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Top Referrers</h3>
+                    <div id="topReferrers"></div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-bold mb-4">All Users with Referrals</h3>
+                <div id="referralUsers"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-4" id="modalTitle">Add Product</h3>
+            <form id="productForm" class="space-y-4">
+                <input type="hidden" id="productId">
+                <div>
+                    <label class="block mb-2 font-semibold">Product Name *</label>
+                    <input type="text" id="productName" required class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block mb-2 font-semibold">Price (₹) *</label>
+                        <input type="number" id="productPrice" required step="0.01"
+                            class="w-full px-4 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block mb-2 font-semibold">Stock *</label>
+                        <input type="number" id="productStock" required class="w-full px-4 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">SKU *</label>
+                    <input type="text" id="productSku" required class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Category *</label>
+                    <select id="productCategory" required class="w-full px-4 py-2 border rounded-lg">
+                        <option value="">Select Category</option>
+                        <option value="Engine Parts">Engine Parts</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Hull & Deck">Hull & Deck</option>
+                        <option value="Navigation">Navigation</option>
+                        <option value="Safety Equipment">Safety Equipment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Model Compatibility</label>
+                    <input type="text" id="productModel" placeholder="e.g., Yamaha 40HP, Mercury 50HP"
+                        class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Description</label>
+                    <textarea id="productDescription" rows="4" class="w-full px-4 py-2 border rounded-lg"></textarea>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Images (Optional)</label>
+                    <p class="text-sm text-gray-500 mb-2">⚠️ Image upload requires Firebase Storage (paid plan). Use external URLs instead.</p>
+                    <p class="text-sm text-blue-600 mb-2 font-semibold">Recommended: Enter image URLs below (one per line)</p>
+                    <textarea id="productImageUrls" rows="3"
+                        placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"
+                        class="w-full px-4 py-2 border rounded-lg"></textarea>
+                    <p class="text-sm text-gray-500 mt-2">Or upload images (requires Firebase Storage):</p>
+                    <input type="file" id="productImages" multiple accept="image/*"
+                        class="w-full px-4 py-2 border rounded-lg mt-1">
+                    <div id="productImagePreview" class="mt-4 grid grid-cols-4 gap-2"></div>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit"
+                        class="flex-1 bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800">Save</button>
+                    <button type="button" id="closeProductModal"
+                        class="flex-1 bg-gray-300 text-gray-800 py-2 rounded-lg hover:bg-gray-400">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coupon Modal -->
+    <div id="couponModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-4" id="couponModalTitle">Create Coupon</h3>
+            <form id="couponForm" class="space-y-4">
+                <input type="hidden" id="couponId">
+                <div>
+                    <label class="block mb-2 font-semibold">Coupon Code *</label>
+                    <input type="text" id="couponCode" required class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Type *</label>
+                    <select id="couponType" required class="w-full px-4 py-2 border rounded-lg">
+                        <option value="percent">Percentage</option>
+                        <option value="fixed">Fixed Amount</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Value *</label>
+                    <input type="number" id="couponValue" required step="0.01"
+                        class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Expiry Date</label>
+                    <input type="date" id="couponExpiry" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Usage Limit</label>
+                    <input type="number" id="couponUsageLimit" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="couponActive" checked class="mr-2">
+                        <span>Active</span>
+                    </label>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit"
+                        class="flex-1 bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800">Save</button>
+                    <button type="button" id="closeCouponModal"
+                        class="flex-1 bg-gray-300 text-gray-800 py-2 rounded-lg hover:bg-gray-400">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-3xl w-full mx-4 max-h-screen overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-4">Update Order Tracking</h3>
+            <form id="orderForm" class="space-y-4">
+                <input type="hidden" id="orderId">
+                <div>
+                    <label class="block mb-2 font-semibold">Order Status *</label>
+                    <select id="orderStatus" required class="w-full px-4 py-2 border rounded-lg">
+                        <option value="Received">Received</option>
+                        <option value="Packed">Packed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="In Transit">In Transit</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Courier Name</label>
+                    <input type="text" id="courierName" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Tracking ID</label>
+                    <input type="text" id="trackingId" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Tracking URL</label>
+                    <input type="url" id="trackingUrl" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Estimated Delivery</label>
+                    <input type="date" id="estimatedDelivery" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Admin Note</label>
+                    <textarea id="adminNote" rows="3" class="w-full px-4 py-2 border rounded-lg"></textarea>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Courier Slip Image</label>
+                    <input type="file" id="courierSlip" accept="image/*" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit"
+                        class="flex-1 bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800">Update</button>
+                    <button type="button" id="closeOrderModal"
+                        class="flex-1 bg-gray-300 text-gray-800 py-2 rounded-lg hover:bg-gray-400">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - POUL Marine Mechanics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: #0a0e27;
+        }
+    </style>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <!-- Background Carousel -->
+    <div class="bg-carousel">
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine</a>
+            <div class="flex gap-4 items-center">
+                <a href="products.html" class="hover:text-blue-300">Products</a>
+                <a href="cart.html" class="hover:text-blue-300" id="cartLink">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+                <a href="my-orders.html" class="hover:text-blue-300" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="admin.html" class="hover:text-blue-300" id="adminLink" style="display:none;">Admin</a>
+                <a href="login.html" class="hover:text-blue-300" id="loginLink">Login</a>
+                <span id="userEmail" style="display:none;"></span>
+                <button id="logoutBtn" class="hover:text-blue-300" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Page -->
+    <section class="container mx-auto py-12 relative z-10">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 gradient-text">All Products</h1>
+            <p class="text-white text-xl opacity-90">Browse our complete collection</p>
+        </div>
+        
+        <!-- Search and Filter -->
+        <div class="mb-12 flex flex-col md:flex-row gap-4">
+            <input type="text" id="searchInput" placeholder="🔍 Search products..." class="flex-1 px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all shadow-sm">
+            <select id="categoryFilter" class="px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all shadow-sm bg-white">
+                <option value="">All Categories</option>
+                <option value="Engine Parts">Engine Parts</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Hull & Deck">Hull & Deck</option>
+                <option value="Navigation">Navigation</option>
+                <option value="Safety Equipment">Safety Equipment</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="text-center py-12">
+            <p class="text-gray-500">Loading products...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-12" style="display:none;">
+            <p class="text-gray-500">No products found.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 POUL Marine Mechanics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/products.js"></script>
+    <script type="module" src="../js/cart.js"></script>
+    <script type="module">
+        import { loadAllProducts } from '../js/products.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllProducts();
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                loadAllProducts(e.target.value, document.getElementById('categoryFilter').value);
+            });
+            
+            // Category filter
+            document.getElementById('categoryFilter').addEventListener('change', (e) => {
+                loadAllProducts(document.getElementById('searchInput').value, e.target.value);
+            });
+        });
+    </script>
+</body>
+</html>
+

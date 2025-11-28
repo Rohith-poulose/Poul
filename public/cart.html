@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - POUL Marine Mechanics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold">POUL Marine</a>
+            <div class="flex gap-4 items-center">
+                <a href="products.html" class="hover:text-blue-300">Products</a>
+                <a href="cart.html" class="hover:text-blue-300" id="cartLink">
+                    Cart (<span id="cartCount">0</span>)
+                </a>
+                <a href="my-orders.html" class="hover:text-blue-300" id="ordersLink" style="display:none;">My Orders</a>
+                <a href="admin.html" class="hover:text-blue-300" id="adminLink" style="display:none;">Admin</a>
+                <a href="login.html" class="hover:text-blue-300" id="loginLink">Login</a>
+                <span id="userEmail" style="display:none;"></span>
+                <button id="logoutBtn" class="hover:text-blue-300" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background Carousel -->
+    <div class="bg-carousel">
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+        <div class="bg-carousel-item"></div>
+    </div>
+    
+    <!-- Cart Page -->
+    <section class="container mx-auto py-12 relative z-10">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 gradient-text">Shopping Cart</h1>
+            <p class="text-white text-xl opacity-90">Review your items</p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2">
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div id="emptyCart" class="text-center py-16 glass-card rounded-3xl" style="display:none;">
+                    <p class="text-white text-2xl mb-6 font-semibold">Your cart is empty</p>
+                    <a href="products.html" class="inline-block glass px-8 py-4 rounded-2xl text-white font-bold hover:scale-110 transition-all">
+                        Continue Shopping →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="lg:col-span-1">
+                <div class="checkout-summary">
+                    <h2 class="text-2xl font-bold mb-6 gradient-text">Order Summary</h2>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Coupon Discount:</span>
+                            <span id="couponDiscount">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Referral Discount:</span>
+                            <span id="referralDiscount">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Wallet Points:</span>
+                            <span id="walletDiscount">-₹0.00</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="flex justify-between text-xl font-bold">
+                            <span>Total:</span>
+                            <span id="total">₹0.00</span>
+                        </div>
+                    </div>
+                    <button id="checkoutBtn" class="w-full btn-primary py-4 rounded-xl font-bold text-lg" disabled>Proceed to Checkout</button>
+                    <a href="products.html" class="block text-center glass px-6 py-3 rounded-xl text-white font-semibold mt-4 hover:scale-105 transition-all">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 POUL Marine Mechanics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/cart.js"></script>
+</body>
+</html>
+

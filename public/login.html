@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - POUL Marine Mechanics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D85LRB8KQZ');
+    </script>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center bg-gray-100">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h1 class="text-3xl font-bold text-center mb-8 text-blue-900">POUL Marine</h1>
+            <h2 class="text-2xl font-bold text-center mb-6">Login</h2>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block mb-2 font-semibold">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                <button type="submit" class="w-full bg-blue-900 text-white py-3 rounded-lg font-semibold hover:bg-blue-800">Login</button>
+            </form>
+            
+            <p id="loginError" class="text-red-500 text-center mt-4" style="display:none;"></p>
+            
+            <p class="text-center mt-6">
+                Don't have an account? <a href="signup.html" class="text-blue-900 font-semibold hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Google Analytics - Replace G-PLACEHOLDER_ID with your actual Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PLACEHOLDER_ID');
+    </script>
+    
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+</body>
+</html>
+
